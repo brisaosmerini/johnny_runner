@@ -1,0 +1,197 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+#game{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+#videoDia{
+    opacity:0;
+    transition:2s;
+}
+
+#overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.15);
+}
+
+#score{
+
+    position:absolute;
+
+    top:25px;
+    right:25px;
+
+    font-family:'Quicksand',sans-serif;
+
+    font-size:32px;
+
+    letter-spacing:4px;
+
+    color:#fff4a8;
+
+    text-shadow:
+    0 0 10px rgba(255,244,168,.8),
+    0 0 20px rgba(255,244,168,.4);
+
+    z-index:100;
+
+    transition:1s;
+}
+
+#cat{
+
+    position:absolute;
+
+    width:120px;
+
+    left:8%;
+    bottom:120px;
+
+    z-index:100;
+}
+
+#obstacle{
+
+    position:absolute;
+
+    width:90px;
+    height:90px;
+
+    right:-100px;
+    bottom:120px;
+
+    object-fit:contain;
+
+    z-index:100;
+
+    filter:
+        drop-shadow(0 0 10px #fff799)
+        drop-shadow(0 0 20px #fff799);
+
+    animation:flutter 0.5s infinite alternate;
+}
+
+@keyframes flutter{
+
+    from{
+        transform:rotate(-8deg);
+    }
+
+    to{
+        transform:rotate(8deg);
+    }
+}
+
+#gameOver{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:rgba(0,0,0,.7);
+
+    color:white;
+
+    z-index:999;
+}
+
+button{
+
+    margin-top:20px;
+
+    padding:12px 24px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:18px;
+}
+
+#startText{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    font-family:'Quicksand',sans-serif;
+
+    font-size:30px;
+
+    color:white;
+
+    text-align:center;
+
+    z-index:200;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 20px #ffd966,
+    0 0 30px #ffd966;
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+
+    50%{
+        transform:translate(-50%,-50%) scale(1.05);
+    }
+
+    100%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+}
+
+@media(max-width:768px){
+
+    #cat{
+        width:90px;
+    }
+
+    #obstacle{
+        width:80px;
+        height:80px;
+    }
+
+    #score{
+        font-size:28px;
+    }
+}
